@@ -10,10 +10,10 @@
 :root {
 
     /* Colors */
-    --white-color: #fff;
     --dark-color: #252525;
-    --primary-color: #3b141c;
-    --secondary-color: #f3961c;
+    --primary-color: #24140c;
+   --secondary-color: #d9a066;
+   --white-color: #f5e6d3;
     --light-pink-color: #faf4f5;
     --medium-gray-color: #ccc;
 
@@ -87,23 +87,29 @@ img {
 }
 
 header {
-    position: fixed;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    z-index: 5;
-    background: var(--primary-color);
+    z-index: 100;
+    background: transparent;
 }
 
 header .navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px;
+    width: 91%;
+    margin: auto;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--white-color);
 }
 
 .navbar .nav-logo .logo-text {
-    color: var(--white-color);
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semibold);
+    color: #f5e6d3;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
 }
 
 .navbar .nav-menu {
@@ -130,77 +136,78 @@ header .navbar {
 }
 
 
-/*hero-section styling*/
+/* Hero Section Styling */
 .hero-section {
     min-height: 100vh;
-    background: var(--primary-color);
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 75% 40%,
+        #704525,
+        #321d10 55%,
+        #1c100a 100%
+    );
 }
 
 .hero-section .section-content {
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    min-height: 100vh;
-    color: var(--white-color);
-    justify-content: space-between;
+    padding: 100px 6% 40px;
+    position: relative;
 }
 
-.hero-section .hero-details .title {
-
-    font-size: var(--font-size-xxl);
-    color: var(--secondary-color);
-    font-family: "miniver", sans-serif;
+.hero-section .hero-details {
+    width: 42%;
+    position: relative;
+    z-index: 2;
+    color: #f5e6d3;
 }
 
-.hero-section .hero-details .subtitle {
-    margin-top: 8px;
-    max-width: 70%;
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semibold);
+.hero-section .title {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #e5b47e;
+    letter-spacing: 1px;
 }
 
-.hero-section .hero-details .description {
-    max-width: 70%;
-    margin: 24px 0 40px;
-    font-size: var(--font-size-m);
-
+.hero-section .subtitle {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 90px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 24px 0;
 }
 
-.hero-section .hero-details .buttons {
-    display: flex;
-    gap: 23px;
+.hero-section .description {
+    font-size: 19px;
+    color: #dfc7b1;
+    margin: 35px 0 28px;
 }
 
-.hero-section .hero-details .button {
-    padding: 10px 26px;
-    border: 2px solid transparent;
-    color: var(--primary-color);
-    border-radius: var(--border-radius-m);
-    background: var(--secondary-color);
-    font-weight: var(--font-weight-medium);
-    transition: 0.3s ease;
-
+.hero-section .button {
+    display: inline-block;
+    background: #e5b47e;
+    color: #24140c;
+    padding: 15px 25px;
+    border-radius: 4px;
 }
-
-.hero-section .hero-details .button:hover,
-.hero-section .hero-details .contact-us {
-    color: var(--white-color);
-    border-color: var(--white-color);
-    background: transparent;
-}
-
-.hero-section .hero-details .contact-us:hover {
-    color: var(--primary-color);
-    border-color: var(--secondary-color);
-    background: var(--secondary-color);
-}
-
 
 .hero-section .hero-image-wrapper {
-    max-width: 500;
-    margin-right: 30px;
-
+    display: block;
+    position: absolute;
+    right: -3%;
+    top: 0;
+    width: 63%;
+    height: 100%;
 }
 
+.hero-section .hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
 
 /*about section styling */
@@ -630,9 +637,9 @@ body.dark-mode .contact-section {
     }
 
     .hero-section .section-content {
-        gap: 50px;
+        gap: 20px;
         text-align: center;
-        padding: 30px 20px 20px;
+        padding: 110px 20px 40px;
         flex-direction: column-reverse;
         justify-content: center;
     }
@@ -642,8 +649,18 @@ body.dark-mode .contact-section {
     }
 
     .hero-section .hero-image-wrapper {
-        max-width: 270px;
+        max-width: 400px;
         margin-right: 0;
+        position: relative;
+        width: 100%;
+        height: auto;
+        right: auto;
+        top: auto;
+    }
+    .hero-section .hero-details
+     {
+        width: 100%;
+        
     }
 
     .hero-section .hero-details :is(.subtitle, .description),
